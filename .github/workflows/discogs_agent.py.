@@ -1,0 +1,23 @@
+import requests
+import os
+
+DISCOGS_TOKEN = os.getenv("DISCOGS_TOKEN")  # O token é injetado aqui
+
+def get_wantlist_items():
+    url = 'https://api.discogs.com/users/andreldants/wants'
+    headers = {
+        'Authorization': f'Discogs {DISCOGS_TOKEN}'  # Autenticação com o token
+    }
+    response = requests.get(url, headers=headers)
+    
+    if response.status_code == 200:
+        return response.json()  # Processa e retorna os dados
+    else:
+        raise Exception(f"Erro ao acessar a API: {response.status_code}, {response.text}")
+
+if __name__ == "__main__":
+    try:
+        items = get_wantlist_items()
+        print(items)  # Aqui você pode processar os dados
+    except Exception as e:
+        print(e)
