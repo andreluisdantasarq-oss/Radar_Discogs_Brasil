@@ -1,0 +1,15 @@
+name: Test Workflow
+
+on:
+  push:
+    branches:
+      - main  # Execute este workflow sempre que houver um push na branch principal
+
+jobs:
+  test_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v2
+      - name: Run a simple Hello World script
+        run: echo "Hello, World!"
