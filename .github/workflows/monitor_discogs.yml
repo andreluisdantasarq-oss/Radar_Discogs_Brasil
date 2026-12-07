@@ -1,0 +1,21 @@
+name: Monitor Discogs
+
+on:
+  schedule:
+    - cron: '0 16 * * *'  # A cada dia às 13h (horário de Brasília)
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+      
+      - name: Instalando Dependências
+        run: |
+          pip install requests openpyxl
+      
+      - name: Executar Script
+        env:
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+        run: python discogs_agent.py
