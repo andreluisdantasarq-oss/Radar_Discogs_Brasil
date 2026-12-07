@@ -2,7 +2,7 @@ name: Monitor Discogs
 
 on:
   schedule:
-    - cron: '0 16 * * *'  # A cada dia às 13h (horário de Brasília)
+    - cron: '34 16 * * *'  # A cada dia às 13h (horário de Brasília)
 
 jobs:
   collect:
